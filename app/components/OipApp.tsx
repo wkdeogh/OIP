@@ -5116,15 +5116,6 @@ function TravelView({
     <section className="travel-view">
       <div className="travel-sub-tabs" role="tablist" aria-label="여행 메뉴">
         <button
-          aria-selected={travelTab === "wishlist"}
-          className={travelTab === "wishlist" ? "is-active" : ""}
-          onClick={() => setTravelTab("wishlist")}
-          role="tab"
-          type="button"
-        >
-          가고 싶은 곳
-        </button>
-        <button
           aria-selected={travelTab === "list"}
           className={travelTab === "list" ? "is-active" : ""}
           onClick={() => setTravelTab("list")}
@@ -5141,6 +5132,15 @@ function TravelView({
           type="button"
         >
           지도
+        </button>
+        <button
+          aria-selected={travelTab === "wishlist"}
+          className={travelTab === "wishlist" ? "is-active" : ""}
+          onClick={() => setTravelTab("wishlist")}
+          role="tab"
+          type="button"
+        >
+          가고 싶은 곳
         </button>
       </div>
 

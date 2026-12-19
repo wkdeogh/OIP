@@ -49,7 +49,7 @@ function panel(items, overrides = {}, initialName = "") {
 
 const fixture = { id: "wish-1", name: "아이슬란드 오로라", is_completed: false, author_id: "daeho" };
 
-test("travel navigation places wishlist first and switches between all three existing views", () => {
+test("travel navigation puts wishlist last and preserves switching between all three views", () => {
   const state = [];
   let cursor = 0;
   const view = callback("TravelView", {
@@ -74,21 +74,26 @@ test("travel navigation places wishlist first and switches between all three exi
     });
   }
   let tree = render();
-  let tabs = tree.props.children[0].props.children;
-  assert.deepEqual(tabs.map(tab => tab.props.children), ["가고 싶은 곳", "여행목록", "지도"]);
-  assert.equal(tabs[0].props["aria-selected"], true);
+  const tabs = tree.props.children[0].props.children;
+  assert.deepEqual(tabs.map(tab => tab.props.children), ["여행목록", "지도", "가고 싶은 곳"]);
+  const [listTab, mapTab, wishlistTab] = tabs;
+  assert.equal(wishlistTab.props["aria-selected"], true);
   assert.equal(tree.props.children[1].props.hidden, false);
   assert.equal(tree.props.children[1].props.children.props.items[0], fixture);
   assert.equal(tree.props.children[1].props.children.props.onCreate, onCreate);
-  tabs[1].props.onClick();
+  listTab.props.onClick();
   tree = render();
   assert.equal(tree.props.children[1].props.hidden, true);
   assert.equal(tree.props.children[2].props.hidden, false);
-  tree.props.children[0].props.children[2].props.onClick();
+  mapTab.props.onClick();
   tree = render();
   assert.equal(tree.props.children[2].props.hidden, true);
   assert.equal(tree.props.children[3].props.hidden, false);
   assert.equal(tree.props.children[3].props.children[0].props.isVisible, true);
+  wishlistTab.props.onClick();
+  tree = render();
+  assert.equal(tree.props.children[1].props.hidden, false);
+  assert.equal(tree.props.children[3].props.hidden, true);
 });
 
 test("wishlist separates completed places and provides named completion, undo and remove actions", () => {
